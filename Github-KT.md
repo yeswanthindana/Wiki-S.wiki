@@ -91,3 +91,165 @@ target/
 </code></pre><hr><h1>🏋️ PRACTICE EXERCISES</h1><h3>Beginner</h3><ul><li><p>Init repo</p></li><li><p>Add file</p></li><li><p>Commit</p></li><li><p>Push</p></li></ul><h3>Intermediate</h3><ul><li><p>Create branch</p></li><li><p>Cause conflict</p></li><li><p>Resolve</p></li></ul><h3>Advanced</h3><ul><li><p>Squash commits</p></li><li><p>Rebase branch</p></li><li><p>Recover commit using reflog</p></li></ul><hr><h2>🎯 END GOAL</h2><p>After this KT, a developer should:</p><ul><li><p>Confidently use Git daily</p></li><li><p>Handle conflicts</p></li><li><p>Work with PRs</p></li><li><p>Recover mistakes</p></li></ul><hr><p>Happy Learning 🚀</p></body></html><!--EndFragment-->
 </body>
 </html>
+
+🟢 PHASE 1 — SET THE BASE (30 mins)
+🎤 What you SAY (important)
+
+“Git is not scary. Git is a safety net. We’ll break things on purpose and fix them.”
+
+✅ Live Actions
+
+Ask all 3 devs to:
+
+git --version
+git config --list
+
+Explain:
+
+Local vs Remote
+
+Git ≠ GitHub
+
+🔹 Demo 1: Git Lifecycle (Everyone Does This)
+git init git-kt-demo
+cd git-kt-demo
+echo "Hello Git" > file.txt
+git status
+git add file.txt
+git commit -m "first commit"
+
+👉 Ask each dev:
+
+What changed after git add?
+
+What changed after git commit?
+
+✅ This locks the concept.
+
+🟡 PHASE 2 — BRANCHING (MOST IMPORTANT – 45 mins)
+🎤 What you SAY
+
+“If you work on main directly, you’re gambling with production.”
+
+🔹 Demo 2: Feature Branch (All Devs)
+git checkout -b feature-dev1
+echo "feature work" >> file.txt
+git add .
+git commit -m "feature commit"
+
+Now show:
+
+git log --oneline --graph --all
+
+👉 Make Dev-2 create another branch
+👉 Make Dev-3 stay on main
+
+🔥 Demo 3: MERGE CONFLICT (INTENTIONAL)
+
+Dev-1 edits file.txt in feature branch
+
+Dev-3 edits same line in main
+
+git merge feature-dev1
+
+💥 Conflict appears.
+
+Teach Conflict Fixing:
+
+Explain markers
+
+Fix manually
+
+git add
+
+git commit
+
+👉 Let one dev struggle (learning happens here)
+
+🟠 PHASE 3 — STASH & UNDO (30 mins)
+🎤 What you SAY
+
+“Stash is a parking lot, not a trash bin.”
+
+🔹 Demo 4: Stash (Everyone)
+echo "half done work" >> file.txt
+git stash
+git stash list
+git stash pop
+
+Explain:
+
+When NOT to stash
+
+Why stash ≠ commit
+
+🔄 Reset vs Revert (Live Explanation)
+git reset --soft HEAD~1
+git revert HEAD
+
+Rule to drill:
+
+Reset = local mistakes
+Revert = shared mistakes
+
+🔵 PHASE 4 — GITHUB + PRs (30 mins)
+🎤 What you SAY
+
+“No PR = no production code.”
+
+🔹 Demo 5: PR Flow (You + One Dev)
+git push origin feature-dev1
+
+On GitHub:
+
+Open PR
+
+Add description
+
+Request review
+
+👉 Assign:
+
+Dev-2 → Reviewer
+
+Dev-3 → Commenter
+
+Teach:
+
+Review comments
+
+Commit fixes
+
+PR auto-update
+
+🔴 PHASE 5 — ADVANCED (30 mins)
+🔥 Demo 6: REBASE vs MERGE
+git rebase main
+
+Explain:
+
+Clean history
+
+Never rebase shared branch
+
+🧯 Demo 7: RECOVER DELETED COMMIT (WOW MOMENT)
+git reflog
+git reset --hard HEAD@{1}
+
+Tell them:
+
+“If Git has seen it, Git can recover it.”
+
+This builds confidence.
+
+🧠 RULES YOU MUST ENFORCE (Write These Down)
+
+❌ Never commit directly to main
+
+✅ One feature = one branch
+
+✅ Small commits
+
+❌ No force push on shared branches
+
+✅ PRs are mandatory
